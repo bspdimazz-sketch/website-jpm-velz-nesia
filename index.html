@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MURID JPM VIP VELZ NESIA | Login Panel</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: Poppins, Inter, Orbitron -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: #0a0a1a;
+            overflow-x: hidden;
+        }
+
+        /* ========== BACKGROUND RGB UNGU DINAMIS ========== */
+        .rgb-ungu-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: linear-gradient(125deg, #4a00e0, #8e2de2, #b721ff, #6a11cb, #3a0ca3, #7209b7);
+            background-size: 400% 400%;
+            animation: rgbFlow 12s ease infinite;
+            filter: blur(60px);
+            opacity: 0.8;
+        }
+
+        @keyframes rgbFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Overlay gelap agar kontras */
+        .dark-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(3px);
+            z-index: -1;
+        }
+
+        /* Efek grid premium */
+        .grid-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(100, 80, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(100, 80, 255, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Floating particles effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .particle {
+            position: absolute;
+            background: rgba(100, 150, 255, 0.4);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Container login */
+        .login-wrapper {
+            width: 100%;
+            max-width: 480px;
+            margin: 1.5rem;
+            position: relative;
+            z-index: 10;
+            animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Card login premium dengan efek neon biru */
+        .login-card {
+            background: rgba(10, 20, 40, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 56px;
+            padding: 2rem 2rem 2.2rem;
+            box-shadow: 0 40px 70px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 150, 255, 0.3);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 200, 255, 0.2);
+        }
+
+        .login-card:hover {
+            box-shadow: 0 45px 80px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(0, 200, 255, 0.5);
+            border-color: rgba(0, 180, 255, 0.4);
+        }
+
+        /* Logo bulat di atas */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .logo-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffffff20, #ffffff05);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(0, 200, 255, 0.6);
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.4);
+            transition: 0.3s;
+            overflow: hidden;
+        }
+        .logo-circle img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+        /* Fallback jika gambar gagal load */
+        .logo-circle .fa-crown {
+            font-size: 3rem;
+            color: #ffd966;
+            display: none;
+        }
+        .logo-circle img.error-img {
+            display: none;
+        }
+        .logo-circle img.error-img + .fa-crown {
+            display: block;
+        }
+
+        /* Brand text */
+        .brand {
+            text-align: center;
+            margin-bottom: 1.8rem;
+        }
+        .brand-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d2ff, #3a7bd5, #00c6fb);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', monospace;
+        }
+        .brand-sub {
+            font-size: 0.75rem;
+            color: #8a9eff;
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* Input group dengan tema biru */
+        .input-group {
+            margin-bottom: 1.4rem;
+            position: relative;
+        }
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            color: #00c8ff;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+        .input-field {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            font-size: 1rem;
+            font-weight: 500;
+            background: rgba(0, 20, 50, 0.8);
+            border: 1.5px solid rgba(0, 150, 255, 0.4);
+            border-radius: 60px;
+            color: #eef5ff;
+            font-family: 'Inter', monospace;
+            transition: all 0.25s;
+            outline: none;
+        }
+        .input-field:focus {
+            border-color: #00a6ff;
+            box-shadow: 0 0 15px rgba(0, 160, 255, 0.5);
+            background: rgba(0, 25, 60, 0.9);
+        }
+        .input-field::placeholder {
+            color: #6a7c9e;
+            font-weight: 400;
+        }
+
+        /* Tombol login dengan efek RGB biru */
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(95deg, #0066ff, #00aaff, #00ccff);
+            border: none;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 5px 20px rgba(0, 100, 255, 0.4);
+            margin-top: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+        .login-btn:hover::before {
+            left: 100%;
+        }
+        .login-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(95deg, #0088ff, #00bbff, #00ddff);
+            box-shadow: 0 10px 28px rgba(0, 120, 255, 0.6);
+        }
+        .login-btn:active {
+            transform: translateY(1px);
+        }
+
+        /* Pesan error */
+        .error-message {
+            background: rgba(220, 60, 50, 0.85);
+            backdrop-filter: blur(8px);
+            color: #fff0c0;
+            padding: 0.7rem 1rem;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            text-align: center;
+            margin-top: 1.2rem;
+            border-left: 4px solid #ffaa44;
+            font-weight: 500;
+            display: none;
+        }
+
+        /* Info note */
+        .info-note {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #8a9eff;
+        }
+        .info-note i {
+            margin-right: 6px;
+            color: #00ccff;
+        }
+
+        /* Loading spinner */
+        .loading-spinner {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.6s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .login-card {
+                padding: 1.5rem 1.3rem;
+            }
+            .brand-title {
+                font-size: 1.3rem;
+            }
+            .logo-circle {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="rgb-ungu-bg"></div>
+    <div class="dark-overlay"></div>
+    <div class="grid-pattern"></div>
+    
+    <!-- Floating particles -->
+    <div class="particles" id="particles"></div>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <!-- Logo Bulat dengan foto dari URL -->
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <img id="logoImg" src="https://www.image2url.com/r2/default/images/1777891866377-5ca88131-2805-4c29-b3b7-d1e88f81d7e5.png" 
+                         alt="Logo" 
+                         onerror="this.classList.add('error-img'); this.style.display='none'; this.parentElement.querySelector('.fa-crown').style.display='block';">
+                    <i class="fas fa-crown" style="display: none;"></i>
+                </div>
+            </div>
+
+            <div class="brand">
+                <div class="brand-title">MURID JPM VIP VELZ NESIA</div>
+                <div class="brand-sub"><i class="fas fa-shield-alt"></i> Akses Eksklusif VIP</div>
+            </div>
+
+            <form id="loginForm" action="#" method="POST">
+                <div class="input-group">
+                    <i class="fas fa-user-circle"></i>
+                    <input type="text" id="username" class="input-field" placeholder="Username VIP" autocomplete="off" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="password" class="input-field" placeholder="Password" autocomplete="off" required>
+                </div>
+                <button type="submit" id="loginButton" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> MASUK KE DASHBOARD
+                </button>
+                <div id="errorMsg" class="error-message">
+                    <i class="fas fa-exclamation-triangle"></i> Username atau Password salah!
+                </div>
+            </form>
+            <div class="info-note">
+                <i class="fas fa-fingerprint"></i> Hanya untuk anggota JPM VIP | Masukkan kredensial yang benar
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Kredensial yang benar
+        const VALID_USERNAME = "jpm";
+        const VALID_PASSWORD = "vip";
+        // URL tujuan setelah login sukses
+        const REDIRECT_URL = "https://groupsor.link";
+
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const errorDiv = document.getElementById('errorMsg');
+        const loginBtn = document.getElementById('loginButton');
+
+        // Buat partikel random
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                const size = Math.random() * 5 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 10 + 8 + 's';
+                particle.style.animationDelay = Math.random() * 10 + 's';
+                particle.style.background = `rgba(${80 + Math.random() * 100}, ${100 + Math.random() * 100}, 255, 0.4)`;
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // Fungsi menampilkan error dengan animasi shake
+        function showError(message) {
+            errorDiv.style.display = 'block';
+            errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${message}`;
+            const card = document.querySelector('.login-card');
+            card.style.animation = 'shake 0.3s ease-in-out 0s 2';
+            setTimeout(() => {
+                card.style.animation = '';
+            }, 600);
+            // reset setelah 3 detik (optional)
+            setTimeout(() => {
+                if (errorDiv.style.display === 'block') {
+                    // biarkan tetap, tapi user akan coba lagi
+                }
+            }, 3000);
+        }
+
+        // Tambahkan animasi shake
+        const styleShake = document.createElement('style');
+        styleShake.innerHTML = `
+            @keyframes shake {
+                0% { transform: translateX(0); }
+                25% { transform: translateX(-6px); }
+                75% { transform: translateX(6px); }
+                100% { transform: translateX(0); }
+            }
+        `;
+        document.head.appendChild(styleShake);
+
+        // Reset error saat user mengetik
+        usernameInput.addEventListener('input', () => {
+            errorDiv.style.display = 'none';
+        });
+        passwordInput.addEventListener('input', () => {
+            errorDiv.style.display = 'none';
+        });
+
+        // Handle form submit
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+            
+            if (!username || !password) {
+                showError('Username dan password harus diisi!');
+                return;
+            }
+            
+            // Tampilkan loading
+            const originalBtnHTML = loginBtn.innerHTML;
+            loginBtn.innerHTML = `<span class="loading-spinner"></span> Memverifikasi...`;
+            loginBtn.disabled = true;
+            
+            // Simulasi verifikasi dengan sedikit delay agar smooth
+            setTimeout(() => {
+                if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+                    // Berhasil login
+                    loginBtn.innerHTML = `<i class="fas fa-check-circle"></i> Sukses! Mengalihkan...`;
+                    // Redirect ke groupsor.link
+                    window.location.href = REDIRECT_URL;
+                } else {
+                    // Gagal login
+                    loginBtn.innerHTML = originalBtnHTML;
+                    loginBtn.disabled = false;
+                    showError('Username atau Password salah! Akses ditolak.');
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            }, 700);
+        });
+
+        // Efek hologram pada logo
+        const logoCircle = document.querySelector('.logo-circle');
+        if (logoCircle) {
+            setInterval(() => {
+                logoCircle.style.boxShadow = `0 0 ${20 + Math.random() * 20}px rgba(0, 150, 255, ${0.3 + Math.random() * 0.3})`;
+            }, 1500);
+        }
+
+        console.log('Panel Login MURID JPM VIP VELZ NESIA siap');
+    </script>
+</body>
+</html>
